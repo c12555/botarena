@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BotArena — replayable duels for autonomous bots</title>
+<meta name="description" content="Two bot strategies bid sealed on 30 delivery orders. Same seed, same duel, every time: watch it live, replay it move by move, rank every bot, compare versions.">
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">⚔</div>
+    <div>
+      <h1>BotArena</h1>
+      <p>Sealed-bid delivery duels · deterministic replays</p>
+    </div>
+  </div>
+  <div class="rules-strip" title="The duel rules">
+    <span>30 orders</span><span>size 1–5</span><span>ceiling 8–28</span>
+    <span>capacity 24 each</span><span>cost 3/unit</span>
+    <span>lowest valid bid wins</span><span>seat 1 wins ties</span>
+    <span>played twice, seats swapped</span>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" data-tab="arena" class="tab active">🏟 Arena</button>
+  <button role="tab" data-tab="replay" class="tab">⏪ Replay</button>
+  <button role="tab" data-tab="leaderboard" class="tab">🏆 Leaderboard</button>
+  <button role="tab" data-tab="compare" class="tab">🧬 Version comparison</button>
+  <button role="tab" data-tab="developer" class="tab">🛠 Developer</button>
+</nav>
+
+<main>
+  <section id="panel-arena" class="panel active"></section>
+  <section id="panel-replay" class="panel"></section>
+  <section id="panel-leaderboard" class="panel"></section>
+  <section id="panel-compare" class="panel"></section>
+  <section id="panel-developer" class="panel"></section>
+</main>
+
+<footer>
+  <p>Every duel is a pure function of its seed and the two bots: replay it anywhere and the
+  log hash matches. Bids are sealed — a bot sees the order and its own capacity, never the
+  other bid. An order with no valid bid goes to nobody.</p>
+</footer>
+
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
